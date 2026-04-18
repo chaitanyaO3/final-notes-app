@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Welcome {{ user }}</h2>
+
+<form method="POST">
+    <input name="title" placeholder="Title">
+    <textarea name="content"></textarea>
+    <button>Add</button>
+</form>
+
+<hr>
+
+{% for note in notes %}
+<div style="background: {{ note.color }}; padding:10px; margin:10px;">
+    
+    <a href="/pin/{{ loop.index0 }}">
+        {% if note.pinned %}📌{% else %}📍{% endif %}
+    </a>
+
+    <a href="/delete/{{ loop.index0 }}">❌</a>
+
+    <b>{{ note.title }}</b><br>
+    {{ note.content }}
+
+</div>
+{% endfor %}
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
